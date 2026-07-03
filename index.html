@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonnas — Final Lesson · Maria Azbel | English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-dark:#1a1714;--bg-warm:#2a2420;--bg-card:#332d27;--bg-card-alt:#3a332d;--text-cream:#f0e6d8;--text-muted:#b8a99a;--text-light:#d4c8b8;--accent-wine:#8b3a4a;--accent-wine-hover:#a34858;--accent-wine-soft:rgba(139,58,74,0.15);--accent-gold:#c4a265;--accent-gold-soft:rgba(196,162,101,0.12);--accent-olive:#6b7c54;--accent-olive-soft:rgba(107,124,84,0.15);--border:#4a403a;--border-light:rgba(74,64,58,0.4);--font-serif:"Cormorant Garamond",Georgia,serif;--font-sans:"Inter",-apple-system,sans-serif;--success:#5a9a6b;--success-soft:rgba(90,154,107,0.15);--error:#c45a5a;--error-soft:rgba(196,90,90,0.15)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg-dark);color:var(--text-cream);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:16px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}input.fill-input-inline:focus-visible{outline:none;outline-offset:0}
+.page-header{padding:20px 24px;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto}
+.logo{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--text-cream);text-decoration:none}.logo span{color:var(--accent-gold)}
+.lesson-badge{font-size:0.75rem;color:var(--accent-gold);background:var(--accent-gold-soft);padding:4px 12px;border-radius:12px;font-weight:500;letter-spacing:0.03em}
+.btn-print{padding:6px 14px;font-family:var(--font-sans);font-size:0.78rem;font-weight:500;color:var(--text-muted);background:transparent;border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all 0.2s}.btn-print:hover{border-color:var(--accent-gold);color:var(--text-cream)}
+.lesson-hero{max-width:900px;margin:0 auto;padding:48px 24px 32px}
+.lesson-tag{display:inline-block;font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-gold);margin-bottom:12px}
+.lesson-title{font-family:var(--font-serif);font-size:2.2rem;font-weight:700;line-height:1.2;margin-bottom:16px}.lesson-title em{color:var(--accent-gold);font-style:italic}
+.lesson-desc{font-size:0.95rem;color:var(--text-muted);line-height:1.7;max-width:620px}
+.tabs-nav{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border-light);-webkit-overflow-scrolling:touch}.tabs-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:11px 16px;font-family:var(--font-sans);font-size:0.82rem;font-weight:500;color:var(--text-muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color 0.2s,border-color 0.2s;margin-bottom:-1px;flex-shrink:0}.tab-btn:hover{color:var(--text-cream)}.tab-btn.active{color:var(--accent-gold);border-bottom-color:var(--accent-gold)}
+.lesson-content{max-width:900px;margin:0 auto;padding:0 24px 80px}
+.tab-panel{display:none;padding-top:40px}.tab-panel.active{display:block}
+.exercise{margin-bottom:40px}
+.exercise-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.exercise-number{width:32px;height:32px;background:var(--accent-wine);color:var(--text-cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:600;flex-shrink:0}
+.exercise-title{font-family:var(--font-serif);font-size:1.5rem;font-weight:600}
+.exercise-instruction{font-size:0.9rem;color:var(--text-muted);margin-bottom:24px;padding-left:44px;line-height:1.6}.exercise-instruction em{color:var(--accent-gold)}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.next-tab-wrap{margin-top:32px;padding-top:24px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:6px;font-family:var(--font-sans);font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s;border:none}
+.btn-primary{background:var(--accent-wine);color:var(--text-cream)}.btn-primary:hover{background:var(--accent-wine-hover)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}.btn-outline:hover{border-color:var(--accent-gold);color:var(--text-cream)}
+.btn-next-tab{background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted)}.btn-next-tab:hover{border-color:var(--accent-gold);color:var(--accent-gold)}
+.btn-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.reinforcement{display:none;margin-top:20px;padding:16px 20px;background:var(--accent-olive-soft);border:1px solid var(--accent-olive);border-radius:8px;font-size:0.9rem;color:var(--accent-olive);text-align:center}.reinforcement.visible{display:block;animation:fadeIn 0.4s ease}.reinforcement.lazy{background:var(--accent-wine-soft);border-color:var(--accent-wine);color:var(--text-muted)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.end-card{background:var(--bg-warm);border:1px solid var(--border);border-radius:8px;padding:40px 32px;text-align:center;margin-top:40px}
+.end-card-icon{font-size:2.2rem;margin-bottom:14px}
+.end-card-title{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--text-cream);margin-bottom:8px;line-height:1.3}
+.end-card-sub{font-size:0.88rem;color:var(--text-muted)}
+.page-footer{max-width:900px;margin:0 auto;padding:24px;border-top:1px solid var(--border-light);text-align:center;font-size:0.78rem;color:var(--text-muted)}
+
+/* FILL IN THE BLANKS — story */
+.fill-story-wrap{background:var(--bg-warm);border:1px solid var(--border);border-radius:8px;padding:24px 28px;font-size:0.95rem;color:var(--text-light);line-height:2.6}
+.fill-story-wrap p{margin-bottom:18px}.fill-story-wrap p:last-child{margin-bottom:0}
+.fill-input-inline{display:inline-block;min-width:150px;padding:2px 6px;background:transparent;border:none;border-bottom:2px solid var(--accent-gold);color:var(--accent-gold);font-family:var(--font-sans);font-size:0.9rem;font-weight:500;outline:none;transition:border-color 0.3s,color 0.3s;vertical-align:baseline;margin:0 2px}
+.fill-input-inline::placeholder{color:var(--border);font-weight:400;font-style:italic}
+.fill-input-inline:focus{border-bottom-color:var(--accent-gold);color:var(--text-cream);outline:none}
+
+/* AGREE / DISAGREE */
+.agree-list{display:flex;flex-direction:column;gap:12px}
+.agree-item{padding:20px 24px 20px 28px}
+.agree-num{font-size:0.7rem;font-weight:600;color:var(--accent-wine);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.agree-statement{font-size:0.92rem;color:var(--text-cream);margin-bottom:12px;line-height:1.65}.agree-statement em{color:var(--accent-gold);font-style:italic}
+.agree-options{display:flex;gap:8px;margin-bottom:10px}
+.agree-opt-btn{padding:7px 18px;border-radius:20px;font-family:var(--font-sans);font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);background:var(--bg-dark);color:var(--text-muted)}.agree-opt-btn:hover{border-color:var(--accent-gold);color:var(--text-cream)}.agree-opt-btn.chosen{border-color:var(--accent-gold);background:var(--accent-gold-soft);color:var(--text-cream)}
+.open-q-textarea{width:100%;min-height:70px;padding:12px 16px;background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;color:var(--text-cream);font-family:var(--font-sans);font-size:0.9rem;line-height:1.7;resize:vertical;outline:none;transition:border-color 0.3s}.open-q-textarea:focus{border-color:var(--accent-gold)}.open-q-textarea::placeholder{color:var(--border)}.open-q-textarea.sm{min-height:55px}
+
+/* QUIZ (multiple choice) */
+.quiz-wrap{display:flex;flex-direction:column;gap:0}
+.quiz-item{padding:20px 24px;border-bottom:1px solid var(--border-light)}.quiz-item:last-child{border-bottom:none}
+.quiz-num{font-size:0.7rem;font-weight:600;color:var(--accent-wine);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.quiz-q{font-size:0.92rem;color:var(--text-cream);margin-bottom:14px;line-height:1.6}
+.quiz-options{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{padding:10px 16px;border-radius:6px;font-family:var(--font-sans);font-size:0.85rem;color:var(--text-light);background:var(--bg-dark);border:1px solid var(--border);cursor:pointer;transition:all 0.2s;text-align:left;line-height:1.5}.quiz-opt:hover{border-color:var(--accent-gold);color:var(--text-cream)}.quiz-opt.chosen{border-color:var(--accent-gold);background:var(--accent-gold-soft);color:var(--text-cream)}.quiz-opt.correct{border-color:var(--success);background:var(--success-soft);color:var(--success);pointer-events:none}.quiz-opt.wrong{border-color:var(--error);background:var(--error-soft);color:var(--error)}.quiz-opt.reveal-correct{border-color:var(--success);background:var(--success-soft);color:var(--success);pointer-events:none}
+.quiz-feedback{font-size:0.78rem;margin-top:8px;min-height:16px}
+
+/* OPEN QUESTIONS */
+.q-dots{display:flex;gap:5px;margin-bottom:16px}
+.q-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:background 0.3s}.q-dot.done{background:var(--success)}.q-dot.current{background:var(--accent-wine)}
+.open-q-item{padding:24px}
+.open-q-num{font-size:0.7rem;font-weight:600;color:var(--accent-wine);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.open-q-text{font-size:0.95rem;color:var(--text-cream);margin-bottom:16px;line-height:1.6}
+.open-q-nav{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+/* COMPLETE SENTENCES */
+.complete-list{display:flex;flex-direction:column}
+.complete-row{padding:14px 20px;border-bottom:1px solid var(--border-light)}.complete-row:last-child{border-bottom:none}
+.complete-num{font-size:0.72rem;color:var(--accent-wine);font-weight:600;margin-bottom:4px}
+.complete-prompt{font-size:0.88rem;color:var(--text-light);margin-bottom:8px;line-height:1.55}.complete-prompt b{color:var(--accent-gold);font-weight:600}
+
+/* PRINT */
+.print-answers{display:none}
+.print-a-row{padding:6px 0;border-bottom:0.4pt solid #ddd8d0;break-inside:avoid}
+.print-a-q{font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;line-height:1.4}.print-a-q strong{color:var(--accent-gold)}
+.print-a-num{font-size:0.72rem;color:var(--accent-wine);font-weight:600;margin-right:4px}
+.print-a-answer{font-size:0.88rem;color:var(--text-cream);line-height:1.5;font-style:italic}
+.print-a-line{border-bottom:1px solid var(--border-light);height:20px;margin-top:2px}
+
+@media(min-width:600px){.lesson-title{font-size:2.6rem}}
+@media(max-width:599px){.lesson-hero{padding:28px 20px 20px}.lesson-title{font-size:1.7rem;margin-bottom:8px}.lesson-desc{display:none}.lesson-content{padding:0 16px 60px}}
+
+@media print{
+@page{size:A4;margin:12mm 14mm 12mm 14mm}
+:root{--bg-dark:#fff;--bg-warm:#f8f6f2;--bg-card:#fff;--text-cream:#1a1714;--text-muted:#5a5248;--text-light:#3a3530;--accent-wine:#7a2535;--accent-gold:#8a6820;--accent-olive:#4a5a38;--border:#ccc8c0;--border-light:#ddd8d0;--success:#2e6e42;--error:#8b2020}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{font-size:8.5pt;line-height:1.4;background:#fff;color:#1a1714}
+.tabs-nav,.btn-print,.btn-next-tab,.next-tab-wrap,.btn-actions,.reinforcement,.end-card,.q-dots,.open-q-nav,.btn-primary,.btn-outline,.agree-options,.word-bank{display:none!important}
+.print-answers{display:block!important}
+.quiz-wrap,.agree-list{display:none!important}
+.tab-panel{display:block!important;padding-top:0!important}
+.lesson-content{padding:0!important;max-width:100%!important}
+.tab-panel+.tab-panel{margin-top:18pt;padding-top:0}
+.exercise{margin-bottom:0}
+.exercise-header{margin-bottom:5px;gap:8px}
+header{break-inside:avoid}
+.page-header{padding:6px 0 7px;border-bottom:1.5pt solid #1a1714;margin-bottom:8px}
+.logo{font-size:10pt;color:#1a1714!important}.logo span{color:#7a2535!important}
+.lesson-badge{font-size:7pt;padding:2px 7px;color:#7a2535!important;border:0.5pt solid #7a2535!important}
+.lesson-hero{padding:0 0 10px}
+.lesson-tag{font-size:6.5pt;margin-bottom:3px;color:#7a2535!important}
+.lesson-title{font-size:14pt;margin-bottom:5px;line-height:1.15;color:#1a1714!important}.lesson-title em{color:#7a2535!important}
+.lesson-desc{font-size:7.5pt;color:#5a5248!important;display:block!important}
+.exercise-number{width:18px;height:18px;font-size:7pt;background:#7a2535!important;color:#fff!important;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.exercise-title{font-size:10.5pt;line-height:1.2;color:#1a1714!important}
+.exercise-instruction{font-size:7.5pt;margin-bottom:7px;padding-left:26px;color:#5a5248!important;line-height:1.4}
+.print-a-row{padding:5px 0!important;border-bottom:0.4pt solid #ddd8d0!important;break-inside:avoid}
+.print-a-q{font-size:7.5pt!important;color:#5a5248!important;margin-bottom:3px!important;line-height:1.4!important}
+.print-a-num{font-size:7pt!important;color:#7a2535!important;font-weight:700!important}
+.print-a-answer{font-size:8pt!important;color:#1a1714!important;font-style:italic!important;line-height:1.5!important}
+.print-a-line{border-bottom:0.5pt solid #ccc!important;height:14px!important;margin-top:2px!important}
+.page-footer{padding:6px 0!important;font-size:6.5pt!important;border-top:0.5pt solid #ccc!important;margin-top:10px!important;color:#5a5248!important}
+.fill-story-wrap{display:none!important}
+.fill-input-inline{border:none!important;border-bottom:0.5pt solid #888!important;min-width:100px!important;font-size:7.5pt!important;color:#1a1714!important;padding:0 4px!important}
+.fill-input-inline.correct-i{color:#2e6e42!important}
+.fill-input-inline.wrong-i{color:#8b2020!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="page-header">
+  <a href="#" class="logo">Maria Azbel <span>| English</span></a>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="lesson-badge">#nonnas_final</span>
+    <button class="btn-print" onclick="preparePrint()">&#128424; Print</button>
+  </div>
+</div>
+</header>
+
+<div class="lesson-hero">
+  <div class="lesson-tag">Movie Lesson &middot; Part 10 of 10 &middot; Final</div>
+  <h1 class="lesson-title">Nonnas &mdash; <em>The Grand Finale</em></h1>
+  <p class="lesson-desc">The whole story, from Joe&rsquo;s grief to the restaurant&rsquo;s triumph. A chance to revisit the plot, the real Enoteca Maria, and the language you&rsquo;ve learned.</p>
+</div>
+
+<nav class="tabs-nav">
+  <button class="tab-btn active" data-tab="fill">I. Fill in the Gaps</button>
+  <button class="tab-btn" data-tab="agree">II. Agree or Disagree</button>
+  <button class="tab-btn" data-tab="video">III. Watch the Video</button>
+  <button class="tab-btn" data-tab="openq">IV. Answer the Questions</button>
+</nav>
+
+<main class="lesson-content">
+
+<!-- TAB I: FILL IN THE GAPS (story summary) -->
+<div class="tab-panel active" id="tab-fill">
+  <div class="exercise">
+    <div class="exercise-header"><div class="exercise-number">I</div><h2 class="exercise-title">Fill in the Gaps According to the Story</h2></div>
+    <p class="exercise-instruction">Fill in each gap with the correct word or phrase.</p>
+    <div class="fill-story-wrap" id="fillStory"></div>
+    <div class="btn-actions">
+      <button class="btn btn-outline" onclick="resetFill()">Reset</button>
+    </div>
+    <div class="reinforcement" id="fill-reinforcement"></div>
+    <div class="print-answers" id="printFill"></div>
+  </div>
+  <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('agree')">Next exercise &rarr;</button></div>
+</div>
+
+<!-- TAB II: AGREE OR DISAGREE (audience reviews) -->
+<div class="tab-panel" id="tab-agree">
+  <div class="exercise">
+    <div class="exercise-header"><div class="exercise-number">II</div><h2 class="exercise-title">Read the Audience Reviews &mdash; Agree or Disagree?</h2></div>
+    <p class="exercise-instruction">Read each review. Do you agree or disagree? Choose a position and explain in 1&ndash;2 sentences.</p>
+    <div class="agree-list card" id="agreeList"></div>
+    <div class="print-answers" id="printAgree"></div>
+  </div>
+  <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('video')">Next exercise &rarr;</button></div>
+</div>
+
+<!-- TAB III: WATCH VIDEO — MULTIPLE CHOICE QUIZ -->
+<div class="tab-panel" id="tab-video">
+  <div class="exercise">
+    <div class="exercise-header"><div class="exercise-number">III</div><h2 class="exercise-title">Watch the Video &amp; Answer</h2></div>
+    <p class="exercise-instruction">Watch the documentary about the real Enoteca Maria, then choose the correct answer for each question.</p>
+    <div style="margin-bottom:28px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9;">
+      <iframe src="https://drive.google.com/file/d/1DzCEM1nasElUsEkRfXezD2d31pn3ZKDj/preview" style="width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
+    </div>
+    <div class="card quiz-wrap" id="quizWrap"></div>
+    <div class="btn-actions">
+      <button class="btn btn-outline" onclick="resetQuiz()">Reset</button>
+    </div>
+    <div class="reinforcement" id="quiz-reinforcement"></div>
+    <div class="print-answers" id="printQuiz"></div>
+  </div>
+  <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('openq')">Next exercise &rarr;</button></div>
+</div>
+
+<!-- TAB IV: OPEN QUESTIONS -->
+<div class="tab-panel" id="tab-openq">
+  <div class="exercise">
+    <div class="exercise-header"><div class="exercise-number">IV</div><h2 class="exercise-title">Answer the Questions</h2></div>
+    <p class="exercise-instruction">Answer in full sentences. Bring your own experience into your answers wherever you can.</p>
+    <div id="q-dots-row" class="q-dots"></div>
+    <div class="card" id="q-card-wrap"></div>
+    <div class="print-answers" id="printQuestions"></div>
+  </div>
+  <div class="next-tab-wrap" id="openq-next" style="display:none;"></div>
+
+  <div class="end-card">
+    <div class="end-card-icon">&#127775;</div>
+    <div class="end-card-title">Congratulations on completing your movie study!</div>
+    <p class="end-card-sub" style="margin-top:10px;">You&rsquo;ve explored new language, new ideas, and practiced real-life English. This is a big step forward! Well done.</p>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-light);">
+      <a href="https://nonnas-vocab-bank.pages.dev/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--accent-gold-soft);border:1px solid var(--accent-gold);color:var(--accent-gold);border-radius:8px;text-decoration:none;font-family:var(--font-sans);font-size:0.85rem;font-weight:500;">Open Vocabulary Bank</a>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="page-footer">Maria Azbel | English &copy; 2026 &middot; Educational course inspired by <em>Nonnas</em> (2025) &middot; Not affiliated with Netflix. All rights reserved.</footer>
+
+<script>
+// ── TABS ──
+function goToTab(name){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelector('[data-tab="'+name+'"]').classList.add('active');document.getElementById('tab-'+name).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>goToTab(btn.dataset.tab)));
+
+// ── FILL IN THE GAPS DATA ──
+// Story text: odd-indexed segments are answers (inputs)
+const STORY_PARAS = [
+  ["As he grieves the death of his mother, MTA mechanic Joe Scaravella reminisces about his childhood when his nonna and mother Maria would be in the kitchen cooking for friends and family. He remembers what they taught him and tries to ", "recreate her recipes", ", but cannot seem to pin down his nonna's Sunday ", "gravy", "."],
+  ["Joe's best friend Bruno and his wife Stella express concern for him over dinner and encourage him to ", "move on", ". Joe visits an open air market on Staten Island that he used to go to with his mother and nonna. There he runs into ", "Olivia", ", his high school crush, and Antonella, ", "an Italian nonna", " with whom she's shopping. After seeing a closed restaurant, he decides to ", "buy the space", " and call it Enoteca Maria after his mother. The key feature would be ", "nonna chefs", ", so that the food reminds people of their childhood."],
+  ["Despite resistance from Staten Island locals, Joe proceeds with his plan. He enlists Bruno's help as a ", "contractor", " and restores the space to a classic Italian restaurant. Meanwhile, he hires Antonella, his mother's ", "childhood friend", " Roberta, her former ", "English teacher", " Gia, and Teresa. The nonnas clash at first being from different backgrounds. However, after Gia invites them to ", "spend time together", " at her salon, the women bond."],
+  ["While the nonnas are developing the menu, Roberta makes ", "a flambéed dish", ", accidentally starting ", "a fire", " in the kitchen just before the inspector shows up. The inspector fails the restaurant due to the fire damage and tells Joe it could be a year before he can line up another inspection, leading to ", "a falling out", " between Joe and Bruno."],
+  ["Joe later goes to apologize and learns that Bruno had covered his costs by ", "selling his car", ". Touched by his friend's gesture, Joe and Bruno ", "reconcile", ". Olivia, a lawyer, tracks down the inspector, learns he has a history of unethical practices, and compels him to conduct another inspection immediately."],
+  ["On opening night, a major thunderstorm hits the area and ", "nobody shows up", " besides Bruno and Stella. Antonella later finds out one of the main vendors at the market has been speaking out against the restaurant, contributing to its poor business. Joe attempts to stir up business by inviting ", "food critic", " Edward Durant to review the restaurant, but he ", "turns them down", " because he only covers fancy Manhattan restaurants. After weeks of no business, Joe decides he must close. As a last hurrah, he hosts a dinner party for friends and co-workers."],
+  ["Joe finally decides to open an envelope left to him by his mother that he had been avoiding since her death and finds inside ", "a letter encouraging him to follow his dreams", ". Joe goes back to his old life, but a few days later Bruno visits him with a newspaper article about the restaurant where one attendee of the final dinner party was a critic sent incognito by Durant. The critic writes a ", "glowing", " review, which leads to ", "a flood of reservations", ". The restaurant ends up being a success, allowing Joe to buy back Bruno's car. Olivia and Joe ", "start a relationship", "."]
+];
+
+const FILL_ANSWERS = [];
+STORY_PARAS.forEach(para => { para.forEach((seg, i) => { if (i % 2 === 1) FILL_ANSWERS.push(seg); }); });
+
+function buildFill() {
+  let html = '', blankIdx = 0;
+  STORY_PARAS.forEach(para => {
+    html += '<p>';
+    para.forEach((seg, i) => {
+      if (i % 2 === 0) { html += seg; }
+      else {
+        html += `<input class="fill-input-inline" type="text" data-answer="${seg}" data-bidx="${blankIdx}" placeholder="…" autocomplete="off">`;
+        blankIdx++;
+      }
+    });
+    html += '</p>';
+  });
+  document.getElementById('fillStory').innerHTML = html;
+
+}
+
+function norm(s) { return s.trim().toLowerCase().replace(/\s+/g, ' '); }
+
+function checkFill() {
+  let ok = 0, filled = 0;
+  document.querySelectorAll('.fill-input-inline').forEach(inp => {
+    const val = inp.value.trim();
+    if (!val) return; filled++;
+    inp.classList.remove('correct-i','wrong-i');
+    if (norm(val) === norm(inp.dataset.answer)) { inp.classList.add('correct-i'); ok++; }
+    else inp.classList.add('wrong-i');
+  });
+  if (!filled) return;
+  const r = document.getElementById('fill-reinforcement'); r.classList.add('visible');
+  if (ok === FILL_ANSWERS.length) r.textContent = '🏆 All blanks filled correctly!';
+  else if (ok / FILL_ANSWERS.length >= 0.7) { r.textContent = `✨ ${ok} of ${FILL_ANSWERS.length} correct — great job!`; r.classList.add('lazy'); }
+  else { r.textContent = `💪 ${ok} of ${FILL_ANSWERS.length} — review the ones in red.`; r.classList.add('lazy'); }
+}
+
+function resetFill() {
+  document.querySelectorAll('.fill-input-inline').forEach(inp => { inp.value = ''; inp.classList.remove('correct-i','wrong-i'); });
+  const r = document.getElementById('fill-reinforcement'); r.classList.remove('visible','lazy'); r.textContent = '';
+}
+
+buildFill();
+
+// ── AGREE;
+
+// ── AGREE / DISAGREE ──
+const REVIEWS = [
+  'Like a homey dish prepared for family, <em>Nonnas</em> just wants to provide heaping helpings of comfort — and does so with enough charm that audiences may want seconds.',
+  'You\'re not going to be planted at the edge of your seat here, but <em>Nonnas</em> has simple pleasures.',
+  'Reasonable story and something to do on a weekend afternoon, but not creative or thought provoking.',
+  'This movie is what you\'d get if you asked ChatGPT to write a movie about <em>all</em> the Italian American stereotypes. Horrible writing, horrible acting and not even that funny.',
+  'A truly charming movie with sincere performances. You can really tell everyone involved is connected with the message about the importance of family, community, and tradition.'
+];
+const agreeAnswers = new Array(REVIEWS.length).fill('');
+const agreeChosen = new Array(REVIEWS.length).fill(null);
+
+document.getElementById('agreeList').innerHTML = REVIEWS.map((r, i) => `
+  <div class="agree-item" style="${i < REVIEWS.length - 1 ? 'border-bottom:1px solid var(--border-light)' : ''}">
+    <div class="agree-num">Review ${i + 1}</div>
+    <div class="agree-statement">${r}</div>
+    <div class="agree-options">
+      <button class="agree-opt-btn" onclick="chooseAgree(${i},'agree',this)">Agree</button>
+      <button class="agree-opt-btn" onclick="chooseAgree(${i},'disagree',this)">Disagree</button>
+      <button class="agree-opt-btn" onclick="chooseAgree(${i},'partly',this)">Partly agree</button>
+    </div>
+    <textarea class="open-q-textarea sm" id="agreeta_${i}" placeholder="Explain in 1–2 sentences…" oninput="agreeAnswers[${i}]=this.value"></textarea>
+  </div>`).join('');
+
+function chooseAgree(idx, val, btn) {
+  const item = btn.closest('.agree-item');
+  item.querySelectorAll('.agree-opt-btn').forEach(b => b.classList.remove('chosen'));
+  btn.classList.add('chosen'); agreeChosen[idx] = val;
+}
+
+// ── QUIZ DATA ──
+const QUIZ = [
+  { q: "What primary life event motivated Joe Scaravella to open Enoteca Maria in 2007?", opts: ["Winning a culinary competition in Brooklyn.", "A desire to bring fine dining to Staten Island.", "Inheriting a large restaurant chain from his Italian relatives.", "The loss of his parents and his 100-year-old grandmother."], correct: 3 },
+  { q: "How did Joe Scaravella initially find the cooks for his restaurant?", opts: ["He held a televised talent search for the best grandmother cook.", "He recruited professional chefs from local Italian culinary schools.", "He placed an ad for 'housewives' in a local Italian newspaper.", "He hired his own family members and relatives."], correct: 2 },
+  { q: "Why did the original Italian grandmothers initially struggle to get along in the kitchen?", opts: ["They were in competition over who made the best versions of classic dishes.", "They spoke different dialects and could not understand one another.", "They were upset about the 2015 expansion to international cuisines.", "They disagreed with Joe's low-tech method of taking reservations."], correct: 1 },
+  { q: "In 2015, how did the concept of Enoteca Maria evolve?", opts: ["The menu expanded to include grandmothers and cuisines from all over the world.", "It became a high-end franchise with locations across New York.", "The restaurant stopped serving Italian food to focus exclusively on Egyptian cuisine.", "It transitioned into a culinary school for aspiring professional chefs."], correct: 0 },
+  { q: "Which dish does the Egyptian grandmother, Helena Zaki, prepare at the restaurant?", opts: ["Chicken Cacciatore", "Molohella", "Soppressata", "Greek Honey Sweets"], correct: 1 },
+  { q: "What change was observed in Greek grandmother Ploumita Zimnis after she started cooking at the restaurant?", opts: ["She became the head chef and took over the restaurant's financial management.", "She stopped using honey in her recipes to cater to modern health trends.", "She transitioned from wearing all black to wearing colorful blouses as her spirits lifted.", "She decided to retire from cooking and focus on social media."], correct: 2 },
+  { q: "According to the transcript, why hasn't Enoteca Maria 'made a dime' after 18 years?", opts: ["High staff wages and reasonable menu prices keep it from being profitable.", "The restaurant is often empty due to its location in Staten Island.", "The cost of maintaining a Michelin Gourmand rating is too high.", "Joe spends all the revenue on international social media advertising."], correct: 0 },
+  { q: "What is Joe Scaravella's attitude toward professional food critics and Michelin ratings?", opts: ["He is actively campaigning to receive a Michelin star next year.", "He uses the ratings to decide which grandmothers get to cook each month.", "He believes Michelin ratings are the only way to prove the 'healing power' of food.", "He prioritizes a family atmosphere and good food over external ratings."], correct: 3 },
+  { q: "Which actor plays the lead character in the movie inspired by the story of Enoteca Maria?", opts: ["Fellini", "Joey Scaravella", "John Wortheim", "Vince Vaughn"], correct: 3 },
+  { q: "What is a unique operational rule at Enoteca Maria regarding customer payment?", opts: ["Meals are free, but customers must bring an ingredient for the next day.", "Customers must cook their own meal if they cannot pay with a credit card.", "They only accept payments through a specific social media app.", "It is a cash-only establishment."], correct: 3 }
+];
+
+const quizChosen = new Array(QUIZ.length).fill(null);
+const quizLocked = new Array(QUIZ.length).fill(false);
+
+document.getElementById('quizWrap').innerHTML = QUIZ.map((q, qi) => `
+  <div class="quiz-item">
+    <div class="quiz-num">Question ${qi + 1}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((opt, oi) => `<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}" onclick="pickQuiz(${qi},${oi},this)">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb_${qi}"></div>
+  </div>`).join('');
+
+function pickQuiz(qi, oi, btn) {
+  if (quizLocked[qi]) return;
+  quizChosen[qi] = oi;
+  const opts = document.querySelectorAll('[data-qi="' + qi + '"]');
+  const fb = document.getElementById('qfb_' + qi);
+  opts.forEach(function(b, bi) {
+    b.classList.remove('chosen','correct','wrong','reveal-correct');
+    if (bi === QUIZ[qi].correct) b.classList.add('reveal-correct');
+  });
+  if (oi === QUIZ[qi].correct) {
+    btn.classList.add('correct'); fb.textContent = '✓ Correct!'; fb.style.color = 'var(--success)';
+  } else {
+    btn.classList.add('wrong'); fb.textContent = '✗ See the highlighted answer.'; fb.style.color = 'var(--error)';
+  }
+  quizLocked[qi] = true;
+}
+
+function checkQuiz() {
+  let ok = 0, answered = 0;
+  QUIZ.forEach((q, qi) => {
+    if (quizChosen[qi] === null) return; answered++;
+    const opts = document.querySelectorAll(`[data-qi="${qi}"]`);
+    const fb = document.getElementById('qfb_'+qi);
+    opts.forEach((btn, oi) => {
+      btn.classList.remove('chosen','correct','wrong','reveal-correct');
+      if (oi === q.correct) btn.classList.add('reveal-correct');
+      else if (oi === quizChosen[qi]) btn.classList.add('wrong');
+    });
+    if (quizChosen[qi] === q.correct) { ok++; fb.textContent = '✓ Correct!'; fb.style.color = 'var(--success)'; }
+    else { fb.textContent = '✗ See the highlighted answer.'; fb.style.color = 'var(--error)'; }
+    quizLocked[qi] = true;
+  });
+  if (!answered) return;
+  const r = document.getElementById('quiz-reinforcement'); r.classList.add('visible');
+  r.textContent = ok === QUIZ.length ? '🏆 Perfect score!' : `${ok} of ${QUIZ.length} correct. Well done for trying!`;
+  if (ok < QUIZ.length) r.classList.add('lazy');
+}
+
+function resetQuiz() {
+  quizChosen.fill(null); quizLocked.fill(false);
+  document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('chosen','correct','wrong','reveal-correct'));
+  document.querySelectorAll('.quiz-feedback').forEach(fb => { fb.textContent = ''; });
+  const r = document.getElementById('quiz-reinforcement'); r.classList.remove('visible','lazy'); r.textContent='';
+}
+
+// ── OPEN QUESTIONS ──
+const OPEN_QS = [
+  "What is the title of the movie? How does it relate to the plot?",
+  "What is the setting of this story?",
+  "What is the central theme of this story? Use one sentence to describe it.",
+  "Who are the major characters? How are they introduced? What motivates them?",
+  "Describe the moments when the central characters get very lucky and very unlucky.",
+  "What is the moment of climax — the moment of highest tension?",
+  "Who is your favourite character in the movie? Why?",
+  "Who is your least favourite character in the film? Why?",
+  "What did you like best about the movie? Why?",
+  "What did you like least about the film? Why?",
+  "Did you learn anything from this movie? If you did, what was it?",
+  "Would you recommend it to your friends? Why?"
+];
+const qAnswers = new Array(OPEN_QS.length).fill('');
+let currentQ = 0;
+
+function renderQ(idx) {
+  currentQ = idx;
+  const t = OPEN_QS.length;
+  const dots = OPEN_QS.map((_,i) => `<div class="q-dot${i<idx?' done':i===idx?' current':''}"></div>`).join('');
+  document.getElementById('q-dots-row').innerHTML = dots;
+  const isLast = idx === t - 1;
+  document.getElementById('q-card-wrap').innerHTML = `
+    <div class="open-q-item">
+      <div class="open-q-num">Question ${idx+1} of ${t}</div>
+      <p class="open-q-text">${OPEN_QS[idx]}</p>
+      <textarea class="open-q-textarea" id="qta" placeholder="Your answer...">${qAnswers[idx]}</textarea>
+      <div class="open-q-nav">
+        ${idx > 0 ? `<button class="btn btn-outline" onclick="qSave(${idx});renderQ(${idx-1})">&larr; Back</button>` : ''}
+        ${!isLast
+          ? `<button class="btn btn-primary" onclick="qSave(${idx});renderQ(${idx+1})">Next &rarr;</button>
+             <button class="btn btn-outline" onclick="renderQ(${idx+1})">Skip</button>`
+          : `<button class="btn btn-primary" onclick="qSave(${idx});qFinish()">Finish &#10003;</button>
+             <button class="btn btn-outline" onclick="qFinish()">Skip &amp; Finish</button>`}
+      </div>
+    </div>`;
+  const ta = document.getElementById('qta'); if (ta) setTimeout(() => ta.focus(), 50);
+}
+
+function qSave(i) { const ta = document.getElementById('qta'); if (ta) qAnswers[i] = ta.value; }
+
+function qFinish() {
+  qSave(currentQ);
+  document.getElementById('q-dots-row').innerHTML = '';
+  document.getElementById('q-card-wrap').innerHTML = `
+    <div class="open-q-item" style="text-align:center;padding:32px 24px;">
+      <div style="font-size:2rem;margin-bottom:12px;">✨</div>
+      <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;">Wonderful reflections! You've completed the full movie study.</p>
+      <button class="btn btn-outline" onclick="qRevise()" style="margin:0 auto;">&larr; Revise answers</button>
+    </div>`;
+  document.getElementById('openq-next').style.display = 'flex';
+}
+
+function qRevise() { document.getElementById('openq-next').style.display='none'; renderQ(currentQ); }
+
+renderQ(0);
+
+// ── PRINT ──
+function preparePrint() {
+  const ta = document.getElementById('qta'); if (ta) qAnswers[currentQ] = ta.value;
+
+  // Fill — collect from inputs (no answer key)
+  const fillInputs = document.querySelectorAll('.fill-input-inline');
+  let fH = '';
+  fillInputs.forEach((inp, i) => {
+    const ans = inp.value.trim();
+    fH += `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${i+1}.</span></div>${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div>'}</div>`;
+  });
+  document.getElementById('printFill').innerHTML = fH;
+
+  // Agree
+  let aH = '';
+  REVIEWS.forEach((r, i) => {
+    const ta2 = document.getElementById('agreeta_'+i), ans = ta2 ? ta2.value.trim() : '';
+    const chosen = agreeChosen[i] ? ` [${agreeChosen[i]}]` : '';
+    aH += `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${i+1}.</span> Review${chosen}</div>${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div>'}</div>`;
+  });
+  document.getElementById('printAgree').innerHTML = aH;
+
+  // Quiz
+  let qH = '';
+  QUIZ.forEach((q, qi) => {
+    const chosen = quizChosen[qi], isOk = chosen === q.correct, chosenText = chosen !== null ? q.opts[chosen] : '';
+    qH += `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${qi+1}.</span> ${q.q}</div>${chosenText ? (isOk ? `<div class="print-a-answer" style="color:#2e6e42;">&#10003; ${chosenText}</div>` : `<div class="print-a-answer" style="color:#8b2020;">&#10007; ${chosenText} (correct: ${q.opts[q.correct]})</div>`) : '<div class="print-a-line"></div>'}</div>`;
+  });
+  document.getElementById('printQuiz').innerHTML = qH;
+
+  // Open Qs
+  let oH = '';
+  OPEN_QS.forEach((q, i) => {
+    const ans = qAnswers[i] ? qAnswers[i].trim() : '';
+    oH += `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${i+1}.</span> ${q}</div>${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div><div class="print-a-line"></div>'}</div>`;
+  });
+  document.getElementById('printQuestions').innerHTML = oH;
+
+  window.print();
+}
+</script>
+</body>
+</html>
